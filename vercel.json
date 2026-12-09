@@ -3,9 +3,6 @@
     "api/**/*.js": {
       "includeFiles": "wallet/apple/model/**",
       "maxDuration": 60
-    },
-    "api/staff/*.js": {
-      "maxDuration": 60
     }
   },
   "rewrites": [
