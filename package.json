@@ -1,0 +1,17 @@
+{
+  "name": "sjobua-lillesand",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Nettsiden til Sjøbua Lillesand, med Apple Wallet- og Google Wallet-passer for lojalitetskortet.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vercel dev",
+    "check": "node --check lib/config.js && node --check lib/http.js && node --check lib/store.js && node --check lib/members.js && node --check lib/menu.js && node --check lib/apple-pass.js && node --check lib/google-wallet.js && node --check lib/notify.js && node --check api/wallet/status.js && node --check api/wallet/enroll.js && node --check api/wallet/member.js && node --check api/wallet/pass.js && node --check api/wallet/apple.js && node --check api/wallet/google/save.js && node --check api/staff/points.js && node --check api/staff/menu.js && node --check js/wallet.js",
+    "test": "node scripts/test-wallet.mjs"
+  },
+  "dependencies": {
+    "passkit-generator": "^3.7.1"
+  }
+}

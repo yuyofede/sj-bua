@@ -1,0 +1,32 @@
+{
+  "functions": {
+    "api/**/*.js": {
+      "includeFiles": "wallet/apple/model/**",
+      "maxDuration": 60
+    },
+    "api/staff/*.js": {
+      "maxDuration": 60
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/wallet/apple/v1/:path*",
+      "destination": "/api/wallet/apple?path=v1/:path*"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
+  ]
+}

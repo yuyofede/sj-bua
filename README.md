@@ -5,6 +5,7 @@ Nettsted for **Sjøbua**, restaurant, pub og uteservering på Strandgata 8 i Lil
 
 - Norsk bokmål, én side: `index.html`
 - Personvernerklæring: `personvern.html`
+- Sjøbua-kortet: Apple/Google Wallet med poeng og digital meny — se `WALLET.md`
 - Deler `css/style.css`, `js/main.js`, fonter og bilder i `assets/`
 
 ## Forhåndsvisning
@@ -17,16 +18,25 @@ python3 -m http.server 8000
 # http://localhost:8000/personvern.html
 ```
 
-Ingen bygg, pakkebehandler eller tester. Endringer kontrolleres i nettleseren.
+Selve nettsiden har ingen bygg, pakkebehandler eller avhengigheter. Backenden for
+kortet bruker `package.json` og har tester; se `WALLET.md`.
 
 ## Struktur
 
 ```
 sjobua-lillesand/
-├── index.html          # forside: hero, meny, opplevelser, galleri, vurderinger, besøk
+├── index.html          # forside: hero, meny, opplevelser, galleri, vurderinger, besøk, kortet
 ├── personvern.html     # personvern og informasjonskapsler
+├── WALLET.md           # oppsett og drift av Apple/Google-kortet
 ├── css/style.css       # all stil; designtokens øverst, responsive regler nederst
 ├── js/main.js          # hero-tittel, meny, åpningstid, scroll-reveal, bestilling, lysbildeviser
+├── js/wallet.js        # påmelding, poengvisning og wallet-lenker
+├── api/                # Vercel-funksjoner for kortet (wallet + staff)
+├── lib/                # delt logikk: config, lagring, medlemmer, pass, meny
+├── wallet/apple/model/ # ikoner og strip-bilder til Apple-passet
+├── scripts/            # test og bildegenerering for passet
+├── package.json        # kun backend-avhengigheter (passkit-generator)
+├── vercel.json         # funksjonsinnstillinger for kortet
 ├── site.webmanifest
 ├── robots.txt
 ├── sitemap.xml
@@ -37,7 +47,8 @@ sjobua-lillesand/
 ```
 
 Sidene bruker ikke maler. Header, footer og skript er duplisert i de to HTML-filene;
-endre begge hvis noe skal gjelde hele nettstedet.
+endre begge hvis noe skal gjelde hele nettstedet. `package.json` og `node_modules`
+brukes bare av wallet-backenden; selve nettsiden har fortsatt ingen byggesteg.
 
 ## Design
 
@@ -113,6 +124,27 @@ ikke klippes, og forskyvningen tar høyde for det samme tillegget.
 Med `prefers-reduced-motion` vises tittelen uten bevegelse, og uten JavaScript er
 den alltid synlig fordi starttilstanden er scopet til `.js`.
 
+## Sjøbua-kortet (loyalty i Apple/Google Wallet)
+
+Seksjonen `#kort` melder kunden på et digitalt lojalitetskort. Kortet legges i
+Apple Wallet (`.pkpass`) eller Google Wallet (lojalitetsobjekt), uten app. Det
+viser poeng, nivå, sesongmeny og en QR-kode som åpner medlemsvisningen
+`/?medlem=<token>#kort`.
+
+- **Poeng:** 100 velkomstpoeng, 1 poeng per 10 kr, 500 poeng = 50 kr.
+  Nivåene Brygge (0), Seil (1000) og Kaptein (3000).
+- **Digital meny:** menyversjonen ligger i passet. `/api/staff/menu` bytter
+  versjon og sender push til alle, uten ny deploy.
+- **Geofence:** passet har Strandgata 8 med 250 m radius, så kortet kan dukke
+  opp på låseskjermen ved brygga.
+- **Uten JavaScript/backend:** skjemaet viser en ærlig melding om at kortet ikke
+  er aktivert, og resten av siden virker som før.
+
+Drift, miljøvariabler, Apple-/Google-oppsett og ansatt-endepunkter er beskrevet i
+[`WALLET.md`](WALLET.md). Backenden er Vercel-funksjoner i `api/` med delt
+logikk i `lib/` og Upstash Redis som lager. `npm test` kjører hele flyten med
+selvsignerte sertifikater.
+
 ### Placeholders — må bekreftes før publisering
 
 | Felt | Status |
@@ -124,6 +156,9 @@ den alltid synlig fordi starttilstanden er scopet til `.js`.
 | Vurderingstall | Øyeblikksbilde fra desember 2026. Tallene endrer seg; oppdater teksten eller fjern seksjonen. |
 | Bilder | Hero, logo og havnebåt-bilde (brygge, terrasse, kveldslys) er beskjæringer av det tilsendte solnedgangsbildet. Matbildene er Gemini-genererte og levert av kunden. |
 | Logotypen | Tilsendt PNG fra kunden. Favicon og app-ikoner er laget fra logoen. |
+| Wallet-oppsett | **Må gjøres.** Apple Pass Type ID + sertifikater og Google Wallet-issuer er ikke satt opp. Uten dem vises ingen wallet-knapper. |
+| Lagring | **Må gjøres.** Upstash Redis (eller Vercel KV) må kobles til før påmelding virker i drift. |
+| `STAFF_API_KEY` | **Må settes.** Tilfeldig nøkkel for kasse-endepunktene. |
 
 ## Skjema
 
@@ -140,9 +175,10 @@ informasjonskapsler fra Google.
 | Fil | Kilde | Merknad |
 | --- | --- | --- |
 | `hero-*.webp`, `intro.webp`, `terrace.webp`, `harbour.webp`, `houses.webp`, `og-image.jpg` | Tilsendt foto | Beskjæringer i ulike formater. Hero finnes i 900/1400/2000 px. |
-| `logo-mark.webp` | Tilsendt logo | Illustrasjonen, brukt i header og footer. Med transparent bakgrunn. |
-| `logo.webp` | Tilsendt logo | Full logo (illustrasjon + «SJØBUA Restaurant & Bar»), brukt i JSON-LD. Med transparent bakgrunn. |
+| `logo-mark.webp` | Tilsendt logo | Illustrasjonen, brukt i footer og i Google-kortet. Med transparent bakgrunn. |
+| `logo.webp` | Tilsendt logo | Full logo (illustrasjon + «SJØBUA Restaurant & Bar»), brukt i header og JSON-LD. Med transparent bakgrunn. |
 | `icon-*.png`, `favicon.ico` | Laget fra logoen | Krembakgrunn, illustrasjonen sentrert. |
+| `wallet/apple/model/*.png` | Laget fra logoen | Ikon, logo og strip til Apple-passet. Genereres med `scripts/build-wallet-assets.py`. |
 | `meny/brygge.webp`, `meny/terrasse.webp`, `meny/kveldslys.webp` | Tilsend foto | WebP-kropp laget av hero-bildet. Brygga/terrasse brukes som klikkbare menybilder via lightboxen. |
 | `meny/fiskesuppe.webp`, `meny/rekesmorrbrod.webp`, `meny/scampi-sagnaki.webp`, `meny/omelett.webp`, `meny/asparges.webp`, `meny/kyllingsalat.webp`, `meny/burger.webp`, `meny/fish-chips.webp`, `meny/club-sandwich.webp`, `meny/bangers.webp`, `meny/orretfilet.webp`, `meny/griseglad.webp`, `meny/kalv-entrecote.webp`, `meny/barneburger.webp`, `meny/blekksprutpolser.webp`, `meny/panna-cotta.webp`, `meny/sjokoladefondant.webp`, `meny/eplekake.webp` | Gemini-genererte bilder fra kunden | Rettsbilder på 900 × 675 (4:3), WebP kvalitet 82. Vises øverst i hvert dish-kort og i lysbildeviseren. |
 
@@ -158,18 +194,27 @@ utenfor deploy hvis plassen er viktig.
 
 ## Før publisering
 
-1. Bytt domenet i `index.html`, `personvern.html`, `sitemap.xml` og `robots.txt`.
+1. Bytt domenet i `index.html`, `personvern.html`, `sitemap.xml` og `robots.txt`,
+   og sett `SITE_URL` til samme origin.
 2. Bekreft meny, priser og åpningstider; menyen med priser og allergener er implementert,
    men gjøres endelig. Matbildene er på plass for alle 18 rettene.
 3. Bestem om bestillingen skal gå på e-post eller via et ekte bestillingssystem.
 4. Oppdater vurderingstallene eller fjern dem hvis de ikke skal vedlikeholdes.
 5. Test på iPhone/Safari, med tastatur og med skjermleser.
-6. Vurder personvernvennlig statistikk (f.eks. Plausible) hvis det er ønskelig —
+6. Sett opp Apple-/Google Wallet og Redis, og prøv kortet på en ekte telefon
+   (se `WALLET.md`).
+7. Vurder personvernvennlig statistikk (f.eks. Plausible) hvis det er ønskelig —
    det krever en oppdatering av `personvern.html`.
 
 ## Deploy
 
-Statisk hosting er nok (Vercel, Netlify, GitHub Pages). Repositoriet har ingen
-`vercel.json`, CI eller byggesteg: pek verten mot denne mappen og la den servere
-`index.html`.
-# sj-bua
+Nettsiden er statisk og kan ligge på Vercel, Netlify eller GitHub Pages.
+Kortet krever i tillegg Vercel-funksjonene og `vercel.json`.
+
+Vercel: pek prosjektet mot denne mappen som rot, slik at `index.html` og `api/`
+ligger på samme origin. Legg inn miljøvariablene fra `WALLET.md` (Redis,
+`STAFF_API_KEY` og eventuelt Apple/Google). Uten Redis nekter påmeldingen å
+kjøre — det er med vilje.
+
+Repositoriet har ingen CI eller byggesteg. `package.json` brukes bare til
+backend-avhengighetene og testene.
