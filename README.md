@@ -18,6 +18,14 @@ python3 -m http.server 8000
 # http://localhost:8000/personvern.html
 ```
 
+Lokal demodrift av kortet uten kontoer eller oppsett (minnelager, data
+forsvinner når serveren stoppes):
+
+```sh
+npm run demo
+# http://127.0.0.1:8000/  – påmelding, poeng og sletting virker
+```
+
 Selve nettsiden har ingen bygg, pakkebehandler eller avhengigheter. Backenden for
 kortet bruker `package.json` og har tester; se `WALLET.md`.
 
@@ -34,7 +42,7 @@ sjobua-lillesand/
 ├── api/                # Vercel-funksjoner for kortet (wallet + staff)
 ├── lib/                # delt logikk: config, lagring, medlemmer, pass, meny
 ├── wallet/apple/model/ # ikoner og strip-bilder til Apple-passet
-├── scripts/            # test og bildegenerering for passet
+├── scripts/            # test, lokal demodrift og bildegenerering for passet
 ├── package.json        # kun backend-avhengigheter (passkit-generator)
 ├── vercel.json         # funksjonsinnstillinger for kortet
 ├── site.webmanifest

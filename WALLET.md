@@ -214,7 +214,13 @@ Testen dekker påmelding, e-postunikahet, poeng, innløsning, pass-signering
 Google-JWT-signering. APNs-kallet testes ikke mot Apple; det krever ekte
 sertifikater.
 
-For å se nettsiden med backend lokalt:
+Uten kontoer kan hele kortflyten prøves lokalt med minnelager:
+
+```sh
+npm run demo    # http://127.0.0.1:8000/ med API, påmelding og poeng
+```
+
+For å se nettsiden med backend lokalt via Vercel:
 
 ```sh
 npx vercel dev    # krever Vercel CLI og .env med variablene over
