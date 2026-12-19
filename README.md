@@ -175,7 +175,7 @@ informasjonskapsler fra Google.
 | Fil | Kilde | Merknad |
 | --- | --- | --- |
 | `hero-*.webp`, `intro.webp`, `terrace.webp`, `harbour.webp`, `houses.webp`, `og-image.jpg` | Tilsendt foto | Beskjæringer i ulike formater. Hero finnes i 900/1400/2000 px. |
-| `logo-white.webp` | Tilsendt logo | Full hvit logo, brukt i footer. Med transparent bakgrunn. |
+| `logo-white.webp` | Tilsendt logo | Full hvit logo, brukt i footer og i kortforhåndsvisningen. Med transparent bakgrunn. |
 | `logo-mark.webp` | Tilsendt logo | Illustrasjonen, brukt i kortforhåndsvisningen og i Google-kortet. Med transparent bakgrunn. |
 | `logo.webp` | Tilsendt logo | Full svart logo (illustrasjon + «SJØBUA Restaurant & Bar»), brukt i header og JSON-LD. Med transparent bakgrunn. |
 | `icon-*.png`, `favicon.ico` | Laget fra logoen | Krembakgrunn, illustrasjonen sentrert. |

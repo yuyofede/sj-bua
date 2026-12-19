@@ -2308,7 +2308,8 @@ body.legal-page {
 }
 
 .wallet-preview-brand img {
-  width: 30px;
+  display: block;
+  width: 68px;
   height: auto;
 }
 
