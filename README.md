@@ -175,8 +175,9 @@ informasjonskapsler fra Google.
 | Fil | Kilde | Merknad |
 | --- | --- | --- |
 | `hero-*.webp`, `intro.webp`, `terrace.webp`, `harbour.webp`, `houses.webp`, `og-image.jpg` | Tilsendt foto | Beskjæringer i ulike formater. Hero finnes i 900/1400/2000 px. |
-| `logo-mark.webp` | Tilsendt logo | Illustrasjonen, brukt i footer og i Google-kortet. Med transparent bakgrunn. |
-| `logo.webp` | Tilsendt logo | Full logo (illustrasjon + «SJØBUA Restaurant & Bar»), brukt i header og JSON-LD. Med transparent bakgrunn. |
+| `logo-white.webp` | Tilsendt logo | Full hvit logo, brukt i footer. Med transparent bakgrunn. |
+| `logo-mark.webp` | Tilsendt logo | Illustrasjonen, brukt i kortforhåndsvisningen og i Google-kortet. Med transparent bakgrunn. |
+| `logo.webp` | Tilsendt logo | Full svart logo (illustrasjon + «SJØBUA Restaurant & Bar»), brukt i header og JSON-LD. Med transparent bakgrunn. |
 | `icon-*.png`, `favicon.ico` | Laget fra logoen | Krembakgrunn, illustrasjonen sentrert. |
 | `wallet/apple/model/*.png` | Laget fra logoen | Ikon, logo og strip til Apple-passet. Genereres med `scripts/build-wallet-assets.py`. |
 | `meny/brygge.webp`, `meny/terrasse.webp`, `meny/kveldslys.webp` | Tilsend foto | WebP-kropp laget av hero-bildet. Brygga/terrasse brukes som klikkbare menybilder via lightboxen. |
