@@ -8,11 +8,13 @@
   "routes": [
     {
       "src": "/(?:lib|scripts|partials|wallet|assets/images)(?:/.*)?$",
-      "status": 404
+      "status": 404,
+      "dest": "/404.html"
     },
     {
       "src": "/(?:WALLET\\.md|README\\.md|package\\.json|package-lock\\.json|vercel\\.json|middleware\\.js|logo-blanco\\.png|\\.gitignore|\\.vercelignore)$",
-      "status": 404
+      "status": 404,
+      "dest": "/404.html"
     }
   ],
   "rewrites": [
