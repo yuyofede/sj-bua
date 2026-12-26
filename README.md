@@ -145,9 +145,11 @@ Skriv ut / Lagre som PDF, eller last ned `assets/qr/meny-qr-plakat.pdf`.
   eller tokens i HTML/CSS/JS. Google Maps er innebygd uten nøkkel, og all
   forretningslogikk og alle miljøvariabler ligger i Vercel-funksjonene.
 - **Interne filer er ikke offentlige.** `.vercelignore` holder dokumentasjon,
-  testskript og originalbilder utenfor deploy, og `vercel.json` sender `/lib/`,
-  `/scripts/`, `/wallet/`, `/partials/` og pakkefiler til 404. Ansatt-API-ene
-  (`/api/staff/*`) krever `x-staff-key` og kalles aldri fra nettsiden.
+  testskript og originalbilder utenfor deploy, `middleware.js` svarer 404 på
+  `/lib/`, `/scripts/`, `/wallet/`, `/partials/`, `/assets/images/` og
+  pakkefiler før filsystemet, og `vercel.json` har samme sperre som reserve.
+  Ansatt-API-ene (`/api/staff/*`) krever `x-staff-key` og kalles aldri fra
+  nettsiden.
 - **API-et er begrenset og lukket.** Samme-origin-kall, `Cache-Control: no-store`,
   `X-Robots-Tag: noindex`, rate limit per IP på påmelding, medlemsoppslag,
   passnedlasting, Google-lenken og ansatt-endepunktene, og `timingSafeEqual` for
