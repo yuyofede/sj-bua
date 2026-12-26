@@ -194,6 +194,11 @@ nytt nettsidebesøk.
 - Lagret per medlem: fornavn, etternavn, e-post, poeng, nivå, opprettelsesdato,
   to tokens og Apples enhets-/pushtokener. Ingen fødselsdato, adresse eller
   betalingsdata.
+- Endepunktene har rate limit per IP, svarer med `Cache-Control: no-store` og
+  `X-Robots-Tag: noindex`, og har ingen CORS-åpning. Ansatt-endepunktene bruker
+  `x-staff-key` med tidskonstant sammenligning. `README.md`, `WALLET.md`,
+  `scripts/` og `lib/` gjøres utilgjengelige fra nett via `.vercelignore` og
+  rewrites i `vercel.json`; bare `/api/` er offentlig.
 - Korttokenet i QR-koden og `?medlem=` er hemmeligheten som viser kortet. Det
   deles ikke med andre.
 - `personvern.html` forklarer lagringen, og medlemmet kan slette kortet selv i

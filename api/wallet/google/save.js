@@ -8,7 +8,9 @@ const {
   methodNotAllowed,
   redirect,
   fail,
+  clientIp,
 } = require("../../../lib/http");
+const store = require("../../../lib/store");
 const { getMemberByCardToken } = require("../../../lib/members");
 const { saveUrl } = require("../../../lib/google-wallet");
 
@@ -23,6 +25,13 @@ module.exports = async function handler(req, res) {
         "Google Wallet er ikke konfigurert for Sjøbua ennå. Bruk medlemsnummeret i kassen så lenge."
       );
     }
+
+    const limit = await store.rateLimit(
+      `rl:google:${clientIp(req)}`,
+      config.limits.googlePerIp,
+      config.limits.googleWindowSeconds
+    );
+    if (!limit.allowed) return text(res, 429, "For mange forsøk. Prøv igjen om litt.");
 
     const token = typeof req.query.token === "string" ? req.query.token : "";
     const member = await getMemberByCardToken(token);

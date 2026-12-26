@@ -39,24 +39,28 @@ sjobua-lillesand/
 ├── index.html          # forside: hero, meny, opplevelser, galleri, vurderinger, besøk, kortet
 ├── meny.html           # egen digital menyside for QR-koden (samme retter, tabber og allergenfiltre)
 ├── qr-meny.html        # utskriftsark (A5) med QR-koden til menyen
+├── 404.html            # egen feilside (noindex) med vei tilbake til forsiden og menyen
 ├── personvern.html     # personvern og informasjonskapsler
 ├── WALLET.md           # oppsett og drift av Apple/Google-kortet
+├── partials/menu.html  # felles menymarkup for index.html og meny.html
 ├── css/style.css       # all stil; designtokens øverst, responsive regler nederst
+├── js/boot.js          # setter .js-klassen før siden vises
 ├── js/main.js          # hero-tittel, meny, åpningstid, scroll-reveal, bestilling, lysbildeviser
 ├── js/wallet.js        # påmelding, poengvisning og wallet-lenker
 ├── api/                # Vercel-funksjoner for kortet (wallet + staff)
 ├── lib/                # delt logikk: config, lagring, medlemmer, pass, meny
 ├── wallet/apple/model/ # ikoner og strip-bilder til Apple-passet
-├── scripts/            # test, lokal demodrift, QR-generering og bildegenerering for passet
+├── scripts/            # test, lokal demodrift, QR-generering, menysynk og passbilder
 ├── package.json        # kun backend-avhengigheter (passkit-generator)
-├── vercel.json         # funksjonsinnstillinger for kortet
+├── vercel.json         # sikkerhetshoder, cache, API-rewrite og sperrede interne stier
+├── .vercelignore       # holder dokumentasjon, skript og originalbilder utenfor deploy
 ├── site.webmanifest
 ├── robots.txt
 ├── sitemap.xml
 └── assets/
     ├── fonts/          # Fraunces + Manrope (WOFF2, latin subset)
     ├── img/            # optimaliserte WebP/PNG/JPG som brukes på siden
-    ├── qr/             # QR-koden til menyen (SVG og PNG)
+    ├── qr/             # QR-koden til menyen (SVG, PNG og ferdig A5-PDF)
     └── images/         # originalfiler (hero og logo) — ikke nødvendig i deploy
 ```
 
@@ -111,21 +115,52 @@ Gulesider) i desember 2026:
 
 `meny.html` er en egen, mobilvennlig menyside uten forsidens markedsinnhold.
 Den har samme kategoritabs, allergenfilter, lysbildeviser og retter som
-`#meny` i `index.html`. Når retter, priser eller allergener endres, må begge
-stedene oppdateres.
+`#meny` i `index.html`. Selve menyinnholdet ligger ett sted: `partials/menu.html`.
+Etter endringer i retter, priser eller allergener:
 
-QR-koden ligger i `assets/qr/meny-qr.svg` (vektor, til trykk) og
-`assets/qr/meny-qr.png` (984 × 984 px). Den peker på
-`https://sj-bua.vercel.app/meny.html`, som er adressen som virker nå. Når
-domenet `sjobualillesand.no` er koblet til, genereres koden på nytt med:
+```sh
+npm run menu:sync   # oppdaterer index.html og meny.html fra partials/menu.html
+npm run menu:check  # feiler hvis sidene er ute av synk (inngår i npm run check)
+```
+
+På `meny.html` blir rettsnavnene `h2` (under `h1`), på forsiden `h3` (under `h2`).
+
+QR-koden ligger i `assets/qr/meny-qr.svg` (vektor, til trykk),
+`assets/qr/meny-qr.png` (984 × 984 px) og `assets/qr/meny-qr-plakat.pdf`
+(ferdig A5-plakat). Den peker på `https://sj-bua.vercel.app/meny.html`, som er
+adressen som virker nå. Når domenet `sjobualillesand.no` er koblet til,
+genereres koden på nytt med:
 
 ```sh
 python3 -m pip install "qrcode[pil]"
 python3 scripts/generate-menu-qr.py https://sjobualillesand.no/meny.html
 ```
 
-`qr-meny.html` er et ferdig A5-utskriftsark med logo, QR-kode og adresse.
-Åpne det i nettleseren og velg Skriv ut / Lagre som PDF.
+`qr-meny.html` er utskriftsarket bak PDF-en. Åpne det i nettleseren og velg
+Skriv ut / Lagre som PDF, eller last ned `assets/qr/meny-qr-plakat.pdf`.
+
+## Sikkerhet
+
+- **Ingen hemmeligheter i nettleseren.** Nettstedet har ingen API-nøkler, kartnøkler
+  eller tokens i HTML/CSS/JS. Google Maps er innebygd uten nøkkel, og all
+  forretningslogikk og alle miljøvariabler ligger i Vercel-funksjonene.
+- **Interne filer er ikke offentlige.** `.vercelignore` holder dokumentasjon,
+  testskript og originalbilder utenfor deploy, og `vercel.json` sender `/lib/`,
+  `/scripts/`, `/wallet/`, `/partials/` og pakkefiler til 404. Ansatt-API-ene
+  (`/api/staff/*`) krever `x-staff-key` og kalles aldri fra nettsiden.
+- **API-et er begrenset og lukket.** Samme-origin-kall, `Cache-Control: no-store`,
+  `X-Robots-Tag: noindex`, rate limit per IP på påmelding, medlemsoppslag,
+  passnedlasting, Google-lenken og ansatt-endepunktene, og `timingSafeEqual` for
+  ansattnøkkelen. Feilsvar skjuler interne detaljer.
+- **Sikkerhetshoder og CSP.** `vercel.json` setter CSP (`default-src 'self'`,
+  ingen eksterne skript), `X-Content-Type-Options`, `X-Frame-Options`,
+  `Referrer-Policy`, `Permissions-Policy` og HSTS. Kart-iframe er eneste
+  tillatte tredjepartsramme.
+- **Offentlige API-stier i nettleseren.** For at påmelding og medlemsvisning skal
+  virke, må nettleseren kunne kalle samme-origin-endepunktene under `/api/wallet/`.
+  Stiene er derfor synlige i utviklerverktøy, men de inneholder ingen nøkler og
+  avviser uautoriserte og for mange kall. Selve korttokenet er en tilfeldig
+  192-bits verdi og fungerer som hemmelig innlogging på eget kort.
 
 ## Interaktiv meny
 

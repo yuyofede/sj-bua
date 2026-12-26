@@ -19,7 +19,9 @@ const {
   readBody,
   requireStaff,
   fail,
+  clientIp,
 } = require("../../lib/http");
+const store = require("../../lib/store");
 const {
   MemberError,
   getMember,
@@ -32,6 +34,19 @@ const { notifyMember } = require("../../lib/notify");
 
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") return methodNotAllowed(res, "POST");
+
+  try {
+    const limit = await store.rateLimit(
+      `rl:staff:${clientIp(req)}`,
+      config.limits.staffPerIp,
+      config.limits.staffWindowSeconds
+    );
+    if (!limit.allowed) {
+      return json(res, 429, { error: "For mange forsøk. Vent litt og prøv igjen." });
+    }
+  } catch (error) {
+    return fail(res, error);
+  }
   if (!requireStaff(req, res)) return;
 
   try {

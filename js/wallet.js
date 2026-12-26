@@ -18,6 +18,7 @@
   const statusEl = document.getElementById("wallet-status");
   const resultStatus = document.getElementById("wallet-result-status");
   const submit = document.getElementById("wallet-submit");
+  const closed = document.getElementById("wallet-closed");
 
   const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   let current = null;
@@ -242,10 +243,8 @@
         throw new Error("ikke aktivert");
       }
     } catch {
-      submit.disabled = true;
-      setStatus(
-        "Kortet er ikke åpnet for påmelding ennå. Ring oss på 405 65 550, så ordner vi det."
-      );
+      form.hidden = true;
+      if (closed) closed.hidden = false;
       return;
     }
 

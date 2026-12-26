@@ -1,0 +1,151 @@
+/* Hallmark · shape: editorial restaurant site (kept) · genre: editorial · theme: kept (the project's own tokens and faces) · redesign: polish
+ * hero: kept (photograph-led) · nav: wordmark left, inline links, one action right · footer: brand row with a few link columns
+ * imagery: photographs, the product · signature: the harbour photograph on the hero
+ * axes: editorial · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: the copy gates, the tracked-caps labels */
+
+/* QR-plakat (A5) til den digitale menyen */
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("../assets/fonts/fraunces-normal.woff2") format("woff2");
+  font-weight: 300 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Manrope";
+  src: url("../assets/fonts/manrope.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --night: #0b1e1f;
+  --paper: #fbf7ef;
+  --amber: #e0a35c;
+  --ink-soft: #50605b;
+  --bg: #e9e2d4;
+  --line: rgba(11, 30, 31, 0.16);
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+@page {
+  size: A5 portrait;
+  margin: 0;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: clip;
+}
+
+body {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  background: var(--bg);
+  color: var(--night);
+  font-family: var(--font-body);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.sign {
+  display: flex;
+  width: 148mm;
+  min-height: 210mm;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5mm;
+  padding: 16mm 14mm 13mm;
+  background: var(--paper);
+  text-align: center;
+}
+
+.logo {
+  width: 58mm;
+  height: auto;
+}
+
+h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 42pt;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+  text-wrap: balance;
+}
+
+.lead {
+  max-width: 88mm;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 12.5pt;
+  line-height: 1.45;
+}
+
+.qr {
+  width: 86mm;
+  height: 86mm;
+  padding: 3mm;
+  border: 1px solid var(--line);
+  border-radius: 3mm;
+  background: var(--paper);
+}
+
+.qr img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.address {
+  margin: 0;
+  font-size: 9.5pt;
+  line-height: 1.5;
+}
+
+.address strong {
+  display: block;
+  font-weight: 700;
+}
+
+.rule {
+  width: 18mm;
+  height: 2px;
+  background: var(--amber);
+}
+
+.url {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 8.5pt;
+}
+
+@media print {
+  body {
+    display: block;
+    min-height: 0;
+    background: var(--paper);
+  }
+
+  .sign {
+    width: 148mm;
+    height: 209mm;
+    min-height: 0;
+    margin: 0;
+    overflow: hidden;
+    break-inside: avoid;
+  }
+}

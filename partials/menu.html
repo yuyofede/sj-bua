@@ -1,0 +1,406 @@
+        <div class="menu-toolbar" data-reveal>
+          <div class="menu-tabs" role="tablist" aria-label="Menykategorier">
+            <button class="menu-tab" id="tab-lunsj" type="button" role="tab" aria-selected="true" aria-controls="panel-lunsj">
+              Lunsj &amp; småretter <span class="tab-count">6</span>
+            </button>
+            <button class="menu-tab" id="tab-middag" type="button" role="tab" aria-selected="false" aria-controls="panel-middag" tabindex="-1">
+              Middag <span class="tab-count">7</span>
+            </button>
+            <button class="menu-tab" id="tab-barn" type="button" role="tab" aria-selected="false" aria-controls="panel-barn" tabindex="-1">
+              Barnemeny <span class="tab-count">2</span>
+            </button>
+            <button class="menu-tab" id="tab-dessert" type="button" role="tab" aria-selected="false" aria-controls="panel-dessert" tabindex="-1">
+              Dessert <span class="tab-count">3</span>
+            </button>
+          </div>
+
+          <div class="menu-filter">
+            <label for="allergen-filter">Filtrer bort</label>
+            <select id="allergen-filter">
+              <option value="">Ingen filter</option>
+              <option value="1">1. Glutenholdig korn</option>
+              <option value="2">2. Skalldyr</option>
+              <option value="3">3. Egg</option>
+              <option value="4">4. Fisk</option>
+              <option value="5">5. Peanøtter</option>
+              <option value="6">6. Soya</option>
+              <option value="7">7. Melk</option>
+              <option value="8">8. Nøtter</option>
+              <option value="9">9. Selleri</option>
+              <option value="10">10. Sennep</option>
+              <option value="11">11. Sesam</option>
+              <option value="12">12. Svoveldioksid</option>
+              <option value="13">13. Lupin</option>
+              <option value="14">14. Bløtdyr</option>
+            </select>
+            <button class="menu-filter-reset" type="button" id="filter-reset" hidden>Nullstill</button>
+          </div>
+        </div>
+
+        <p class="menu-filter-status" id="menu-filter-status" role="status" aria-live="polite"></p>
+
+        <div class="menu-panels">
+          <div class="menu-panel" id="panel-lunsj" role="tabpanel" aria-labelledby="tab-lunsj">
+            <div class="menu-cards">
+              <article class="dish-card" data-allergens="1 2 3 4 7 9 12">
+                <button class="dish-photo" type="button" data-full="assets/img/meny/fiskesuppe.webp" data-caption="Fiskesuppe - kremet, med brød og smør">
+                  <img src="assets/img/meny/fiskesuppe.webp" alt="Kremet fiskesuppe med laks, torsk, reker og dill, servert med brød." width="900" height="675" loading="lazy" decoding="async">
+                  <span class="dish-photo-zoom" aria-hidden="true">Se bilde</span>
+                </button>
+                <div class="dish-body">
+                  <div class="dish-head">
+                    <h3 class="dish-name">Fiskesuppe</h3>
+                    <div class="dish-prices">
+                      <span class="dish-price"><span class="price-label">Enkel</span>189 kr</span>
+                      <span class="dish-price"><span class="price-label">Dobbel</span>299 kr</span>
+                    </div>
+                  </div>
+                  <p class="dish-desc">En kremet delikatesse serveres med brød og smør.</p>
+                  <div class="dish-foot">
+                    <p class="dish-allergens"><span>Inneholder</span> 1, 2, 3, 4, 7, 9, 12</p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="dish-card" data-allergens="1 2 3 7 8 11">
+                <button class="dish-photo" type="button" data-full="assets/img/meny/rekesmorrbrod.webp" data-caption="Rekesmørbrød - håndpillede reker og hjemmelaget dressing">
+                  <img src="assets/img/meny/rekesmorrbrod.webp" alt="Rekesmørbrød med håndpillede reker, sitron og dill på ristet brød." width="900" height="675" loading="lazy" decoding="async">
+                  <span class="dish-photo-zoom" aria-hidden="true">Se bilde</span>
+                </button>
+                <div class="dish-body">
+                  <div class="dish-head">
+                    <h3 class="dish-name">Rekesmørbrød</h3>
+                    <span class="dish-price">189 kr</span>
+                  </div>
+                  <p class="dish-desc">Håndpillede reker, blandet salat og hjemmelaget hvitløksdressing.</p>
+                  <div class="dish-foot">
+                    <span class="dish-option">Kan fås med glutenfritt brød</span>
+                    <p class="dish-allergens"><span>Inneholder</span> 1, 2, 3, 7, 8, 11</p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="dish-card" data-allergens="1 4 7">
+                <button class="dish-photo" type="button" data-full="assets/img/meny/scampi-sagnaki.webp" data-caption="Scampi sagnaki - scampi i krydret tomatsaus med feta">
+                  <img src="assets/img/meny/scampi-sagnaki.webp" alt="Scampi sagnaki: scampi i krydret tomatsaus, gratinert med fetaost, servert med brød." width="900" height="675" loading="lazy" decoding="async">
+                  <span class="dish-photo-zoom" aria-hidden="true">Se bilde</span>
+                </button>
+                <div class="dish-body">
+                  <div class="dish-head">
+                    <h3 class="dish-name">Scampi sagnaki</h3>
+                    <span class="dish-price">189 kr</span>
+                  </div>
+                  <p class="dish-desc">En gresk klassiker. Scampi i krydret tomatsaus gratineres med fetaost. Serveres med brød og smør.</p>
+                  <div class="dish-foot">
+                    <span class="dish-option">Kan fås med glutenfritt brød</span>
+                    <p class="dish-allergens"><span>Inneholder</span> 1, 4, 7</p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="dish-card" data-allergens="1 3 7">
+                <button class="dish-photo" type="button" data-full="assets/img/meny/omelett.webp" data-caption="God og mett omelett - med løk, paprika, champignon, poteter og bacon">
+                  <img src="assets/img/meny/omelett.webp" alt="Omelett med løk, paprika, champignon, poteter og bacon, servert med brød." width="900" height="675" loading="lazy" decoding="async">
+                  <span class="dish-photo-zoom" aria-hidden="true">Se bilde</span>
+                </button>
+                <div class="dish-body">
+                  <div class="dish-head">
+                    <h3 class="dish-name">God og mett omelett</h3>
+                    <span class="dish-price">189 kr</span>
+                  </div>
+                  <p class="dish-desc">Omelett med løk, paprika, champignon, poteter og bacon. Serveres med brød og smør.</p>
+                  <div class="dish-foot">
+                    <span class="dish-option">Kan fås med glutenfritt brød</span>
+                    <p class="dish-allergens"><span>Inneholder</span> 1, 3, 7</p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="dish-card" data-allergens="2 4 7">
+                <button class="dish-photo" type="button" data-full="assets/img/meny/asparges.webp" data-caption="Asparges med scampi - med smørsaus og rogn">
+                  <img src="assets/img/meny/asparges.webp" alt="Dampet asparges med scampi, smørsaus og rogn." width="900" height="675" loading="lazy" decoding="async">
+                  <span class="dish-photo-zoom" aria-hidden="true">Se bilde</span>
+                </button>
+                <div class="dish-body">
+                  <div class="dish-head">
+                    <h3 class="dish-name">Asparges med scampi</h3>
+                    <span class="dish-price">189 kr</span>
+                  </div>
+                  <p class="dish-desc">Dampet asparges med scampi. Serveres med smørsaus og rogn.</p>
+                  <div class="dish-foot">
+                    <p class="dish-allergens"><span>Inneholder</span> 2, 4, 7</p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="dish-card" data-allergens="1 3 7">
+                <button class="dish-photo" type="button" data-full="assets/img/meny/kyllingsalat.webp" data-caption="Den gode kyllingsalaten - med lun kylling og Grana Padano">
+                  <img src="assets/img/meny/kyllingsalat.webp" alt="Frisk salat med lun kylling, Grana Padano og brød." width="900" height="675" loading="lazy" decoding="async">
+                  <span class="dish-photo-zoom" aria-hidden="true">Se bilde</span>
+                </button>
+                <div class="dish-body">
+                  <div class="dish-head">
+                    <h3 class="dish-name">Den gode kyllingsalaten</h3>
+                    <span class="dish-price">279 kr</span>
+                  </div>
+                  <p class="dish-desc">Kjøkkensjefens friske salat med lun kylling. Toppes med Grana Padano. Serveres med brød og smør.</p>
+                  <div class="dish-foot">
+                    <span class="dish-option">Kan fås med glutenfritt brød</span>
+                    <p class="dish-allergens"><span>Inneholder</span> 1, 3, 7</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <p class="menu-empty" hidden>Ingen retter i denne kategorien uten dette allergenet. <button type="button" class="menu-empty-reset">Vis alle retter</button></p>
+          </div>
+
+          <div class="menu-panel" id="panel-middag" role="tabpanel" aria-labelledby="tab-middag" hidden>
+            <div class="menu-cards">
+              <article class="dish-card" data-allergens="1 3 10">
+                <button class="dish-photo" type="button" data-full="assets/img/meny/burger.webp" data-caption="Sjøbuas burger - med cheddar, bacon og pommes bistro">
+                  <img src="assets/img/meny/burger.webp" alt="Sjøbuas burger med cheddarost, bacon, salat og sylteagurk, med pommes frites." width="900" height="675" loading="lazy" decoding="async">
+                  <span class="dish-photo-zoom" aria-hidden="true">Se bilde</span>
+                </button>
+                <div class="dish-body">
+                  <div class="dish-head">
+                    <h3 class="dish-name">Sjøbuas burger</h3>
+                    <span class="dish-price">299 kr</span>
+                  </div>
+                  <p class="dish-desc">Jens Eide burger med cheddarost, sprøstekt bacon, blandet salat, sylteagurk, dressing og pommes bistro.</p>
+                  <div class="dish-foot">
+                    <span class="dish-option">Kan fås vegansk med falafel</span>
+                    <span class="dish-option">Kan lages på glutenfritt brød</span>
+                    <p class="dish-allergens"><span>Inneholder</span> 1, 3, 10</p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="dish-card" data-allergens="1 3 4 7 9 10">
+                <button class="dish-photo" type="button" data-full="assets/img/meny/fish-chips.webp" data-caption="Fish &amp; Chips - med blandet salat, pommes bistro og remulade">
+                  <img src="assets/img/meny/fish-chips.webp" alt="Sprøstekt fisk med pommes frites, remulade og sitron." width="900" height="675" loading="lazy" decoding="async">
+                  <span class="dish-photo-zoom" aria-hidden="true">Se bilde</span>
+                </button>
+                <div class="dish-body">
+                  <div class="dish-head">
+                    <h3 class="dish-name">Fish &amp; Chips</h3>
+                    <span class="dish-price">299 kr</span>
+                  </div>
+                  <p class="dish-desc">Serveres med blandet salat, pommes bistro og remulade.</p>
+                  <div class="dish-foot">
+                    <p class="dish-allergens"><span>Inneholder</span> 1, 3, 4, 7, 9, 10</p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="dish-card" data-allergens="1 3 7">
+                <button class="dish-photo" type="button" data-full="assets/img/meny/club-sandwich.webp" data-caption="Club Sandwich - med kyllingfilet, bacon og pommes bistro">
+                  <img src="assets/img/meny/club-sandwich.webp" alt="Club sandwich med kyllingfilet, bacon, salat og pommes frites." width="900" height="675" loading="lazy" decoding="async">
+                  <span class="dish-photo-zoom" aria-hidden="true">Se bilde</span>
+                </button>
+                <div class="dish-body">
+                  <div class="dish-head">
+                    <h3 class="dish-name">Club Sandwich</h3>
+                    <span class="dish-price">289 kr</span>
+                  </div>
+                  <p class="dish-desc">Saftig kyllingfilet og sprøstekt bacon. Serveres med godt brød, blandet salat, hjemmelaget hvitløksdressing og pommes bistro.</p>
+                  <div class="dish-foot">
+                    <span class="dish-option">Kan lages på glutenfritt brød</span>
+                    <p class="dish-allergens"><span>Inneholder</span> 1, 3, 7</p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="dish-card" data-allergens="1 7">
+                <button class="dish-photo" type="button" data-full="assets/img/meny/bangers.webp" data-caption="Pubfavoritten «Bangers and mash» - med rødvinsaus">
+                  <img src="assets/img/meny/bangers.webp" alt="Bangers and mash med potetmos, pølser, rosenkål og rødvinsaus." width="900" height="675" loading="lazy" decoding="async">
+                  <span class="dish-photo-zoom" aria-hidden="true">Se bilde</span>
+                </button>
+                <div class="dish-body">
+                  <div class="dish-head">
+                    <h3 class="dish-name">Pubfavoritten «Bangers and mash»</h3>
+                    <span class="dish-price">289 kr</span>
+                  </div>
+                  <p class="dish-desc">Potetmos, Jens Eide pølser, baconstekt rosenkål. Toppes med rødvinsaus.</p>
+                  <div class="dish-foot">
+                    <p class="dish-allergens"><span>Inneholder</span> 1, 7</p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="dish-card" data-allergens="4 7">
+                <button class="dish-photo" type="button" data-full="assets/img/meny/orretfilet.webp" data-caption="Ørretfilet - med blomkålpuré, ovnsbakte poteter og sitronsmør">
+                  <img src="assets/img/meny/orretfilet.webp" alt="Ørretfilet med blomkålpuré, ovnsbakte poteter, grønnsaker og sitronsmørsaus." width="900" height="675" loading="lazy" decoding="async">
+                  <span class="dish-photo-zoom" aria-hidden="true">Se bilde</span>
+                </button>
+                <div class="dish-body">
+                  <div class="dish-head">
+                    <h3 class="dish-name">Ørretfilet</h3>
+                    <span class="dish-price">349 kr</span>
+                  </div>
+                  <p class="dish-desc">Fersk ørretfilet med dagens grønnsaker, blomkålpuré, ovnsbakte poteter og sitron- og smørsaus.</p>
+                  <div class="dish-foot">
+                    <p class="dish-allergens"><span>Inneholder</span> 4, 7</p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="dish-card" data-allergens="1 7">
+                <button class="dish-photo" type="button" data-full="assets/img/meny/griseglad.webp" data-caption="Griseglad middag - baconsurret svinemedaljong med rødvinsaus">
+                  <img src="assets/img/meny/griseglad.webp" alt="Baconsurret svinemedaljong med gulrotpuré, ovnsbakte poteter og rødvinsaus." width="900" height="675" loading="lazy" decoding="async">
+                  <span class="dish-photo-zoom" aria-hidden="true">Se bilde</span>
+                </button>
+                <div class="dish-body">
+                  <div class="dish-head">
+                    <h3 class="dish-name">Griseglad middag</h3>
+                    <span class="dish-price">395 kr</span>
+                  </div>
+                  <p class="dish-desc">Baconsurrede svinemedaljonger serveres med dagens grønnsaker, gulrotpuré, ovnsbakte poteter, smørsaus og rødvinsaus.</p>
+                  <div class="dish-foot">
+                    <p class="dish-allergens"><span>Inneholder</span> 1, 7</p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="dish-card" data-allergens="1 7">
+                <button class="dish-photo" type="button" data-full="assets/img/meny/kalv-entrecote.webp" data-caption="Kalv Entrecote - med soppstuing, poteter og rødvinsaus">
+                  <img src="assets/img/meny/kalv-entrecote.webp" alt="Kalv entrecote med soppstuing, ovnsbakte poteter, grønnsaker og rødvinsaus." width="900" height="675" loading="lazy" decoding="async">
+                  <span class="dish-photo-zoom" aria-hidden="true">Se bilde</span>
+                </button>
+                <div class="dish-body">
+                  <div class="dish-head">
+                    <h3 class="dish-name">Kalv Entrecote</h3>
+                    <span class="dish-price">495 kr</span>
+                  </div>
+                  <p class="dish-desc">Entrecote serveres med dagens grønnsaker, ovnsbakte poteter, soppstuing, smørsaus og rødvinsaus.</p>
+                  <div class="dish-foot">
+                    <span class="dish-option">Kan serveres glutenfri med bearnaisesaus</span>
+                    <p class="dish-allergens"><span>Inneholder</span> 1, 7</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <p class="menu-empty" hidden>Ingen retter i denne kategorien uten dette allergenet. <button type="button" class="menu-empty-reset">Vis alle retter</button></p>
+          </div>
+
+          <div class="menu-panel" id="panel-barn" role="tabpanel" aria-labelledby="tab-barn" hidden>
+            <div class="menu-cards menu-cards--two">
+              <article class="dish-card" data-allergens="1">
+                <button class="dish-photo" type="button" data-full="assets/img/meny/barneburger.webp" data-caption="Barneburger - med pommes frites">
+                  <img src="assets/img/meny/barneburger.webp" alt="Barneburger med pommes frites og ketchup, servert ved bordet med utsikt mot havna." width="900" height="675" loading="lazy" decoding="async">
+                  <span class="dish-photo-zoom" aria-hidden="true">Se bilde</span>
+                </button>
+                <div class="dish-body">
+                  <div class="dish-head">
+                    <h3 class="dish-name">Barneburger</h3>
+                    <span class="dish-price">169 kr</span>
+                  </div>
+                  <p class="dish-desc">100 g plain hamburger med pommes bistro.</p>
+                  <div class="dish-foot">
+                    <span class="dish-option">Kan serveres med glutenfritt brød</span>
+                    <p class="dish-allergens"><span>Inneholder</span> 1</p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="dish-card" data-allergens="">
+                <button class="dish-photo" type="button" data-full="assets/img/meny/blekksprutpolser.webp" data-caption="Blekksprutpølser - med pommes frites">
+                  <img src="assets/img/meny/blekksprutpolser.webp" alt="Blekksprutpølser formet som små blekkspruter, servert med pommes frites og ketchup." width="900" height="675" loading="lazy" decoding="async">
+                  <span class="dish-photo-zoom" aria-hidden="true">Se bilde</span>
+                </button>
+                <div class="dish-body">
+                  <div class="dish-head">
+                    <h3 class="dish-name">Blekksprutpølser</h3>
+                    <span class="dish-price">169 kr</span>
+                  </div>
+                  <p class="dish-desc">Pølser formet som mystiske blekkspruter, med pommes bistro.</p>
+                  <div class="dish-foot">
+                    <p class="dish-allergens"><span>Allergener</span> ikke oppgitt - spør oss</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <p class="menu-empty" hidden>Ingen retter i denne kategorien uten dette allergenet. <button type="button" class="menu-empty-reset">Vis alle retter</button></p>
+          </div>
+
+          <div class="menu-panel" id="panel-dessert" role="tabpanel" aria-labelledby="tab-dessert" hidden>
+            <div class="menu-cards menu-cards--three">
+              <article class="dish-card" data-allergens="7">
+                <button class="dish-photo" type="button" data-full="assets/img/meny/panna-cotta.webp" data-caption="Panna cotta - med bringebærsaus">
+                  <img src="assets/img/meny/panna-cotta.webp" alt="Panna cotta med bringebærsaus og friske bringebær." width="900" height="675" loading="lazy" decoding="async">
+                  <span class="dish-photo-zoom" aria-hidden="true">Se bilde</span>
+                </button>
+                <div class="dish-body">
+                  <div class="dish-head">
+                    <h3 class="dish-name">Panna cotta</h3>
+                    <span class="dish-price">189 kr</span>
+                  </div>
+                  <p class="dish-desc">En klassisk fløtedessert servert med bringebærsaus.</p>
+                  <div class="dish-foot">
+                    <p class="dish-allergens"><span>Inneholder</span> 7</p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="dish-card" data-allergens="1 7">
+                <button class="dish-photo" type="button" data-full="assets/img/meny/sjokoladefondant.webp" data-caption="Sjokoladefondant - med vaniljeis og friske bær">
+                  <img src="assets/img/meny/sjokoladefondant.webp" alt="Sjokoladefondant med vaniljeis og friske bær." width="900" height="675" loading="lazy" decoding="async">
+                  <span class="dish-photo-zoom" aria-hidden="true">Se bilde</span>
+                </button>
+                <div class="dish-body">
+                  <div class="dish-head">
+                    <h3 class="dish-name">Sjokoladefondant</h3>
+                    <span class="dish-price">189 kr</span>
+                  </div>
+                  <p class="dish-desc">Serveres med vaniljeis og dagens friske bær.</p>
+                  <div class="dish-foot">
+                    <p class="dish-allergens"><span>Inneholder</span> 1, 7</p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="dish-card" data-allergens="1 3 7">
+                <button class="dish-photo" type="button" data-full="assets/img/meny/eplekake.webp" data-caption="Eplekake - med vaniljeis og friske bær">
+                  <img src="assets/img/meny/eplekake.webp" alt="Lun eplekake servert med vaniljeis og friske bær." width="900" height="675" loading="lazy" decoding="async">
+                  <span class="dish-photo-zoom" aria-hidden="true">Se bilde</span>
+                </button>
+                <div class="dish-body">
+                  <div class="dish-head">
+                    <h3 class="dish-name">Eplekake</h3>
+                    <span class="dish-price">189 kr</span>
+                  </div>
+                  <p class="dish-desc">Lun eplekake servert med vaniljeis og friske bær.</p>
+                  <div class="dish-foot">
+                    <p class="dish-allergens"><span>Inneholder</span> 1, 3, 7</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <p class="menu-empty" hidden>Ingen retter i denne kategorien uten dette allergenet. <button type="button" class="menu-empty-reset">Vis alle retter</button></p>
+          </div>
+        </div>
+
+        <details class="allergen-legend" id="allergener">
+          <summary>
+            <span class="legend-title">Allergener og tilpasninger</span>
+            <span class="legend-hint">1-14, trykk for oversikt</span>
+          </summary>
+          <div class="legend-body">
+            <ol class="allergen-list">
+              <li>Glutenholdig korn: hvete, rug, havre.</li>
+              <li>Skalldyr og produkter av skalldyr, kaviar.</li>
+              <li>Egg og produkter framstilt av egg.</li>
+              <li>Fisk og skalldyr.</li>
+              <li>Peanøtter og produkter av peanøtter.</li>
+              <li>Soya og produkter framstilt av soya.</li>
+              <li>Laktose og produkter framstilt av melk.</li>
+              <li>Nøtter og produkter framstilt av nøtter.</li>
+              <li>Selleri og produkter framstilt av selleri.</li>
+              <li>Sennep og produkter framstilt av sennep.</li>
+              <li>Sesamfrø og produkter framstilt av sesam.</li>
+              <li>Svoveldioksid og produkter som inneholder svoveldioksid.</li>
+              <li>Lupin og produkter framstilt av lupin.</li>
+              <li>Bløtdyr og produkter framstilt av bløtdyr.</li>
+            </ol>
+            <p class="legend-note">Si alltid fra til personalet om du har allergier eller intoleranser. Kjøkkenet kan ikke garantere at rettene er helt fri for spor, og oppskriftene kan endres med sesongen.</p>
+          </div>
+        </details>

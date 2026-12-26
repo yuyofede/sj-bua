@@ -22,6 +22,7 @@ const {
   methodNotAllowed,
   readBody,
   safeEqual,
+  BodyError,
 } = require("../../lib/http");
 const store = require("../../lib/store");
 const { getMember, getMemberByAppleToken } = require("../../lib/members");
@@ -65,6 +66,7 @@ async function memberFor(serial, token) {
 function empty(res, status) {
   res.statusCode = status;
   res.setHeader("Cache-Control", "no-store");
+  res.setHeader("X-Content-Type-Options", "nosniff");
   res.end();
 }
 
@@ -79,6 +81,7 @@ async function downloadPass(req, res, serial) {
   res.setHeader("Content-Disposition", 'attachment; filename="sjobua-kortet.pkpass"');
   res.setHeader("Content-Length", String(buffer.length));
   res.setHeader("Cache-Control", "no-store");
+  res.setHeader("X-Content-Type-Options", "nosniff");
   res.end(buffer);
 }
 
@@ -183,6 +186,9 @@ module.exports = async function handler(req, res) {
 
     return empty(res, 404);
   } catch (error) {
+    if (error instanceof BodyError) {
+      return empty(res, 400);
+    }
     if (error && error.code === "APPLE_NOT_CONFIGURED") {
       return empty(res, 503);
     }

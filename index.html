@@ -35,7 +35,7 @@
         imagesizes="100vw" fetchpriority="high">
   <link rel="stylesheet" href="css/style.css">
 
-  <script>document.documentElement.classList.add("js");</script>
+  <script src="js/boot.js"></script>
 
   <script type="application/ld+json">
   {
@@ -221,6 +221,7 @@
           </button>
         </div>
 
+        <!-- menu:start -->
         <div class="menu-toolbar" data-reveal>
           <div class="menu-tabs" role="tablist" aria-label="Menykategorier">
             <button class="menu-tab" id="tab-lunsj" type="button" role="tab" aria-selected="true" aria-controls="panel-lunsj">
@@ -605,7 +606,7 @@
         <details class="allergen-legend" id="allergener">
           <summary>
             <span class="legend-title">Allergener og tilpasninger</span>
-            <span class="legend-hint">1-14 · klikk for oversikt</span>
+            <span class="legend-hint">1-14, trykk for oversikt</span>
           </summary>
           <div class="legend-body">
             <ol class="allergen-list">
@@ -627,15 +628,17 @@
             <p class="legend-note">Si alltid fra til personalet om du har allergier eller intoleranser. Kjøkkenet kan ikke garantere at rettene er helt fri for spor, og oppskriftene kan endres med sesongen.</p>
           </div>
         </details>
+        <!-- menu:end -->
+
 
         <p class="menu-note" data-reveal>Prisene er i norske kroner. Har du allergier eller spesielle ønsker? Si fra, så finner vi en løsning. <a href="https://www.facebook.com/bualillesand" target="_blank" rel="noopener">Dagens meny legges ut på Facebook.</a></p>
 
         <aside class="season-card" data-reveal>
           <div>
-            <h3>Julebord, juletoast og sesongens retter.</h3>
-            <p>I førjulstiden serverer vi juletallerken og juletoast, og vi tar imot julebord og grupper. Ta kontakt for meny og ledig kapasitet - resten av året følger menyen sesongen.</p>
+            <h3>Selskap, julebord og sesongens retter.</h3>
+            <p>Vi tar imot grupper og selskaper hele året, og i førjulstiden serverer vi juletallerken og juletoast. Ta kontakt for meny og ledig kapasitet - ellers følger menyen sesongen.</p>
           </div>
-          <a class="btn btn-primary" href="#book">Book julebord</a>
+          <a class="btn btn-primary" href="#book">Planlegg selskap</a>
         </aside>
       </div>
     </section>
@@ -823,6 +826,12 @@
             <p class="form-note">Kortet legges i Apple Wallet eller Google Wallet. Du kan også bruke medlemsnummeret i kassen.</p>
             <p class="form-status" id="wallet-status" role="status" aria-live="polite"></p>
           </form>
+
+          <div class="wallet-closed" id="wallet-closed" hidden>
+            <h3>Kortet åpner snart.</h3>
+            <p>Vi gjør klart poeng, belønninger og Apple/Google Wallet. Ring oss på <a href="tel:+4740565550">405 65 550</a> eller stikk innom, så hjelper vi deg.</p>
+            <a class="btn btn-primary btn-full" href="tel:+4740565550">Ring 405 65 550</a>
+          </div>
 
           <div class="wallet-result" id="wallet-result" hidden>
             <h3 id="wallet-result-title">Velkommen!</h3>
@@ -1052,10 +1061,10 @@
     </div>
   </footer>
 
-  <div class="mobile-bar">
+  <nav class="mobile-bar" aria-label="Hurtigvalg">
     <a href="tel:+4740565550">Ring oss</a>
     <a class="mobile-bar-primary" href="#book">Book bord</a>
-  </div>
+  </nav>
 
   <dialog class="lightbox" id="lightbox" aria-label="Bildevisning">
     <button class="lightbox-close" type="button" aria-label="Lukk bildevisning">×</button>

@@ -8,11 +8,14 @@
  * så nedlastingen har tokenet i query-strengen.
  */
 
+const { config } = require("../../lib/config");
 const {
   text,
   methodNotAllowed,
   fail,
+  clientIp,
 } = require("../../lib/http");
+const store = require("../../lib/store");
 const {
   getMemberByAppleToken,
   getMemberByCardToken,
@@ -23,6 +26,13 @@ module.exports = async function handler(req, res) {
   if (req.method !== "GET") return methodNotAllowed(res, "GET");
 
   try {
+    const limit = await store.rateLimit(
+      `rl:pass:${clientIp(req)}`,
+      config.limits.passPerIp,
+      config.limits.passWindowSeconds
+    );
+    if (!limit.allowed) return text(res, 429, "For mange forsøk. Prøv igjen om litt.");
+
     const token = typeof req.query.token === "string" ? req.query.token : "";
     if (!token) return text(res, 400, "Kortet mangler token.");
 
@@ -36,6 +46,7 @@ module.exports = async function handler(req, res) {
     res.setHeader("Content-Disposition", 'attachment; filename="sjobua-kortet.pkpass"');
     res.setHeader("Content-Length", String(buffer.length));
     res.setHeader("Cache-Control", "no-store");
+    res.setHeader("X-Content-Type-Options", "nosniff");
     res.end(buffer);
   } catch (error) {
     if (error && error.code === "APPLE_NOT_CONFIGURED") {
