@@ -4,6 +4,7 @@ Nettsted for **Sjøbua**, restaurant, pub og uteservering på Strandgata 8 i Lil
 (Agder, Norge). HTML/CSS/JS skrevet for hånd, uten byggesteg eller avhengigheter.
 
 - Norsk bokmål, én side: `index.html`
+- Digital meny med QR-kode: `meny.html` (QR i `assets/qr/`, utskriftsark `qr-meny.html`)
 - Personvernerklæring: `personvern.html`
 - Sjøbua-kortet: Apple/Google Wallet med poeng og digital meny — se `WALLET.md`
 - Deler `css/style.css`, `js/main.js`, fonter og bilder i `assets/`
@@ -15,6 +16,8 @@ Fra denne mappen:
 ```sh
 python3 -m http.server 8000
 # http://localhost:8000/
+# http://localhost:8000/meny.html
+# http://localhost:8000/qr-meny.html
 # http://localhost:8000/personvern.html
 ```
 
@@ -34,6 +37,8 @@ kortet bruker `package.json` og har tester; se `WALLET.md`.
 ```
 sjobua-lillesand/
 ├── index.html          # forside: hero, meny, opplevelser, galleri, vurderinger, besøk, kortet
+├── meny.html           # egen digital menyside for QR-koden (samme retter, tabber og allergenfiltre)
+├── qr-meny.html        # utskriftsark (A5) med QR-koden til menyen
 ├── personvern.html     # personvern og informasjonskapsler
 ├── WALLET.md           # oppsett og drift av Apple/Google-kortet
 ├── css/style.css       # all stil; designtokens øverst, responsive regler nederst
@@ -42,7 +47,7 @@ sjobua-lillesand/
 ├── api/                # Vercel-funksjoner for kortet (wallet + staff)
 ├── lib/                # delt logikk: config, lagring, medlemmer, pass, meny
 ├── wallet/apple/model/ # ikoner og strip-bilder til Apple-passet
-├── scripts/            # test, lokal demodrift og bildegenerering for passet
+├── scripts/            # test, lokal demodrift, QR-generering og bildegenerering for passet
 ├── package.json        # kun backend-avhengigheter (passkit-generator)
 ├── vercel.json         # funksjonsinnstillinger for kortet
 ├── site.webmanifest
@@ -51,12 +56,13 @@ sjobua-lillesand/
 └── assets/
     ├── fonts/          # Fraunces + Manrope (WOFF2, latin subset)
     ├── img/            # optimaliserte WebP/PNG/JPG som brukes på siden
+    ├── qr/             # QR-koden til menyen (SVG og PNG)
     └── images/         # originalfiler (hero og logo) — ikke nødvendig i deploy
 ```
 
-Sidene bruker ikke maler. Header, footer og skript er duplisert i de to HTML-filene;
-endre begge hvis noe skal gjelde hele nettstedet. `package.json` og `node_modules`
-brukes bare av wallet-backenden; selve nettsiden har fortsatt ingen byggesteg.
+Sidene bruker ikke maler. Header, footer og skript er duplisert i HTML-filene;
+endre alle sidene som skal ha endringen. `package.json` og `node_modules` brukes
+bare av wallet-backenden; selve nettsiden har fortsatt ingen byggesteg.
 
 ## Design
 
@@ -101,9 +107,29 @@ Gulesider) i desember 2026:
   sjokoladefondant, eplekake)
 - Arrangementer: quiz, fotballpub, standup, livemusikk, julebord og selskap
 
+## Digital meny og QR-kode
+
+`meny.html` er en egen, mobilvennlig menyside uten forsidens markedsinnhold.
+Den har samme kategoritabs, allergenfilter, lysbildeviser og retter som
+`#meny` i `index.html`. Når retter, priser eller allergener endres, må begge
+stedene oppdateres.
+
+QR-koden ligger i `assets/qr/meny-qr.svg` (vektor, til trykk) og
+`assets/qr/meny-qr.png` (984 × 984 px). Den peker på
+`https://sj-bua.vercel.app/meny.html`, som er adressen som virker nå. Når
+domenet `sjobualillesand.no` er koblet til, genereres koden på nytt med:
+
+```sh
+python3 -m pip install "qrcode[pil]"
+python3 scripts/generate-menu-qr.py https://sjobualillesand.no/meny.html
+```
+
+`qr-meny.html` er et ferdig A5-utskriftsark med logo, QR-kode og adresse.
+Åpne det i nettleseren og velg Skriv ut / Lagre som PDF.
+
 ## Interaktiv meny
 
-Menyen i `index.html` er bygget opp med kategoritabs (`role="tablist"` med
+Menyen i `index.html` og `meny.html` er bygget opp med kategoritabs (`role="tablist"` med
 `role="tab"`/`role="tabpanel"`), tastaturnstyring (piltaster, Home, End), allergenfilter
 fra dropdown (allergener 1–14) som skjuler retter, tomme paneller med «Vis alle
 retter», og priser med «Enkel»/«Dobbel» der middelen hadde alternativet.

@@ -21,7 +21,7 @@ før.
 - **Google Wallet**: lojalitetsobjekt via Google Wallet API. Google oppdaterer
   kortet når objektet endres — vi sender ingen egen FCM-melding.
 - **Digital meny**: lenken på passet og QR-koden går til `/#kort`, der
-  medlemmet ser poengene og kan åpne menyen (`/#meny`). Menyversjonen ligger i
+  medlemmet ser poengene og kan åpne menyen (`/meny.html`). Menyversjonen ligger i
   passet og oppdateres med `/api/staff/menu`.
 
 ## Filer
